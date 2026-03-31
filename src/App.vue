@@ -20,6 +20,7 @@ import {
   computeMashSteps,
   type MashCategoryDef,
   type MashCell,
+  type MashStep,
 } from '@/lib/mashEngine'
 
 type Phase = 'intro' | 'number' | 'form' | 'play' | 'result'
@@ -72,8 +73,8 @@ const categoriesForEngine = computed((): MashCategoryDef[] =>
     id: m.id,
     title: m.title,
     options: form.value[m.id],
-  })),
-))
+  }))
+)
 
 const totalSteps = computed(() => steps.value.length)
 
