@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { Sparkles, Moon, Sun, ExternalLink } from 'lucide-vue-next'
+import {
+  ArrowLeft,
+  ExternalLink,
+  Moon,
+  Sparkles,
+  Sun,
+} from 'lucide-vue-next'
 import { computed, onMounted, ref, watch } from 'vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -39,18 +45,22 @@ const CATEGORY_META = [
 
 const HOME_DEFAULTS = ['Mansion', 'Apartment', 'Shack', 'House'] as const
 
+function emptyForm(): Record<string, string[]> {
+  return {
+    partner: ['', '', '', ''],
+    kids: ['', '', '', ''],
+    job: ['', '', '', ''],
+    salary: ['', '', '', ''],
+    car: ['', '', '', ''],
+    home: [...HOME_DEFAULTS],
+  }
+}
+
 const phase = ref<Phase>('intro')
 const dark = ref(false)
 const magicNumber = ref<number | null>(null)
 
-const form = ref<Record<string, string[]>>({
-  partner: ['', '', '', ''],
-  kids: ['', '', '', ''],
-  job: ['', '', '', ''],
-  salary: ['', '', '', ''],
-  car: ['', '', '', ''],
-  home: [...HOME_DEFAULTS],
-})
+const form = ref(emptyForm())
 
 const cells = ref<MashCell[]>([])
 const steps = ref<MashStep[]>([])
@@ -162,9 +172,12 @@ function sleep(ms: number) {
 function restart() {
   phase.value = 'intro'
   magicNumber.value = null
+  form.value = emptyForm()
+  cells.value = []
   steps.value = []
   stepIndex.value = 0
   eliminated.value = new Set()
+  highlightedId.value = null
 }
 
 function cellClass(id: string) {
@@ -285,7 +298,13 @@ const cellsByCategory = computed(() => {
             </div>
           </CardContent>
           <CardFooter>
-            <Button variant="ghost" type="button" @click="phase = 'intro'">
+            <Button
+              variant="outline"
+              type="button"
+              class="gap-2 border-border bg-card/50 shadow-sm hover:bg-accent"
+              @click="phase = 'intro'"
+            >
+              <ArrowLeft class="size-4" />
               Back
             </Button>
           </CardFooter>
@@ -334,7 +353,13 @@ const cellsByCategory = computed(() => {
             </div>
           </CardContent>
           <CardFooter class="flex flex-wrap justify-between gap-2">
-            <Button variant="ghost" type="button" @click="phase = 'number'">
+            <Button
+              variant="outline"
+              type="button"
+              class="gap-2 border-border bg-card/50 shadow-sm hover:bg-accent"
+              @click="phase = 'number'"
+            >
+              <ArrowLeft class="size-4" />
               Back
             </Button>
             <div class="flex flex-wrap gap-2">
